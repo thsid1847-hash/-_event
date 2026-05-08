@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You</title>
+
+  <!-- 폰트 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Pretendard', sans-serif;
+      background: linear-gradient(180deg, #0f0f0f, #1f1f1f);
+      color:white;
+      overflow-x:hidden;
+    }
+
+    .container{
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:30px;
+      position:relative;
+    }
+
+    h1{
+      font-size:3rem;
+      margin-bottom:20px;
+      animation: fadeUp 1s ease;
+    }
+
+    .typing{
+      font-size:1.2rem;
+      max-width:500px;
+      line-height:1.8;
+      min-height:100px;
+      animation: fadeUp 1.5s ease;
+    }
+
+    button{
+      margin-top:40px;
+      padding:15px 28px;
+      border:none;
+      border-radius:999px;
+      background:white;
+      color:black;
+      font-size:1rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:hover{
+      transform:scale(1.05);
+    }
+
+    .hidden{
+      display:none;
+    }
+
+    .photo-section{
+      margin-top:50px;
+      animation: fadeUp 1s ease;
+    }
+
+    .photo{
+      width:250px;
+      height:320px;
+      object-fit:cover;
+      border-radius:20px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    .final-message{
+      margin-top:30px;
+      font-size:1.5rem;
+      line-height:1.8;
+      font-weight:600;
+    }
+
+    .heart{
+      position:fixed;
+      top:-10px;
+      color:#ff7aa2;
+      animation: fall linear forwards;
+      z-index:999;
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes fall{
+      to{
+        transform:translateY(110vh);
+        opacity:0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- 제목 수정 가능 -->
+    <h1>To. 여보에게</h1>
+
+    <!-- 타이핑 문구 수정 가능 -->
+    <div class="typing" id="typing"></div>
+
+    <button onclick="showSurprise()">
+      누르면 비밀 공개
+    </button>
+
+    <!-- 숨겨진 영역 -->
+    <div id="surprise" class="hidden">
+
+      <div class="photo-section">
+
+        <!-- 사진 링크 수정 가능 -->
+        <img
+          class="photo"
+          src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=1200&auto=format&fit=crop"
+        />
+
+        <!-- 마지막 문구 수정 가능 -->
+        <div class="final-message">
+          사실 요즘 제일 많이 생각나는 사람은<br/>
+          우리 여보야 :)
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- 배경음악 -->
+  <!-- music.mp3 파일 넣고 아래 주석 해제 -->
+  <!--
+  <audio autoplay loop>
+    <source src="music.mp3" type="audio/mp3">
+  </audio>
+  -->
+
+  <script>
+
+    // =========================
+    // 여기 문구 수정 가능
+    // =========================
+    const text =
+    "처음엔 그냥 좋은 줄 알았는데\n" +
+    "생각보다 훨씬 더 커졌어.\n\n" +
+    "그래서 이런 작은 서프라이즈도\n" +
+    "계속 만들어보고 싶었어 :)";
+
+    const typingEl = document.getElementById("typing");
+
+    let index = 0;
+
+    function typeText(){
+      if(index < text.length){
+
+        if(text.charAt(index) === "\n"){
+          typingEl.innerHTML += "<br>";
+        } else {
+          typingEl.innerHTML += text.charAt(index);
+        }
+
+        index++;
+        setTimeout(typeText, 55);
+      }
+    }
+
+    typeText();
+
+    // 버튼 누르면 공개
+    function showSurprise(){
+      document.getElementById("surprise").classList.remove("hidden");
+    }
+
+    // 하트 떨어지는 효과
+    function createHeart(){
+      const heart = document.createElement("div");
+
+      heart.classList.add("heart");
+      heart.innerHTML = "💜";
+
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+      heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(()=>{
+        heart.remove();
+      },5000);
+    }
+
+    setInterval(createHeart, 300);
+
+  </script>
+
+</body>
+</html>
